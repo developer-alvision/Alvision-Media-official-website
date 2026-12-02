@@ -1,0 +1,48 @@
+# Audit Fix Changelog — Alvision Media
+
+Branch: `fix/audit-2026-12` · Date: 2026-12-02
+Pre-change backup: `C:\Users\admin\Downloads\Alvision-Media-backup-2026-12-02`
+
+## Commits
+
+### `7c386ee` — Security (C1–C6)
+- **C1/C2** Real server-side auth: HMAC-SHA256 signed session tokens (`src/lib/session.ts`), httpOnly `alvision_session` cookie, 24h expiry. All API routes session-locked — PII routes (`/api/leads`, `/api/careers`, `/api/stats`) for ALL methods; writes on `/api/blogs` + `/api/portfolio` require a session; public GETs on blogs/portfolio stay open for the public blog page.
+- **C3** Passwords: bcrypt hashes (cost 10) in seed data; one-time migration hashes legacy plain-text entries on first load. New dependency: `bcryptjs`.
+- **C4** Removed "Quick Login Simulator" buttons from `/admin/login` and the "Simulate Console Role" dropdown from the admin layout.
+- **C5** Upgraded Next.js 16.2.10 → 16.4.6; `npm audit fix` — 18 vulnerabilities (2 critical) → **0**.
+- **C6** `/database.json` excluded from git (PII); documented JSON-file DB limitation (see handover).
+- Added `.env.example` documenting required `AUTH_SECRET`.
+- Proxy (`src/proxy.ts`) now verifies signature + expiry; forged cookies redirect to login. Verified: forged/garbage/no cookie → 302 to `/admin/login`; real session → 200.
+
+### `c434473` — SEO (H1, H2, H3, H5, H6)
+- **H1** Unique title + description per page via per-route server layouts.
+- **H2** `metadataBase` (https://www.alvisionmedia.com), canonical per page, Open Graph + Twitter cards, Organization + WebSite JSON-LD.
+- **H3** `sitemap.ts` on www with all 11 static routes + blog slugs; robots.txt Sitemap URL → www.
+- **H5** Mobile hero H1 no longer clipped under fixed navbar (`pt-24`).
+- **H6** `generateMetadata` on blog posts (title, description, OG article, Twitter, canonical); featured images get real alt text.
+
+### `ce84bfa` — Performance, headers, a11y polish (M1–M8, L1, L2)
+- **M1/L1** Image pipeline: all PNG banners/photos → WebP (max 1600w, q82); logo recompressed 1.13 MB → 19 KB; icons regenerated (64px + 180px); duplicate `favicon.png`/`icon.png` deleted; 5 unreferenced images deleted. **Total: 16.7 MB → 1.7 MB (−90%)**. All 43 references updated across 9 files. Script kept at `scripts/optimize-images.mjs`.
+- **M6/M8** `next.config.ts`: CSP, Permissions-Policy, HSTS, X-Content-Type-Options, Referrer-Policy; 7-day cache + SWR on `/images/*`.
+- **M2** Branded 404 (`src/app/not-found.tsx`).
+- **M3** Home form: real `<label htmlFor>` on all fields, `autoComplete`, honeypot field.
+- **M4** All ESLint errors/warnings resolved (0 problems): unescaped entities, setState-in-effect, used-before-declared, unused imports/vars.
+- **M5** Deleted `alvision-services-effect.html` (root + public copies).
+- **M7** Honeypot bot protection on home form; honest "Almost done!" copy on both forms (WhatsApp pre-fill explained, no false "delivered" claim).
+
+### `a359252` — UI fixes (user-reported)
+- **Mobile menu transparency**: drawer was `fixed` *inside* the `<header>` whose `backdrop-blur` made it the containing block, collapsing the drawer to the header's box (transparent-looking menu overlapping page). Drawer now renders outside the header — opaque fullscreen panel.
+- **Dull terms/privacy panels**: `.glass-panel` (dark navy bg, unlayered CSS) beat Tailwind's `bg-white`, rendering light cards dark with dark text. Moved to `@layer components` so utilities win. Terms page body contrast now 7.58:1 (AAA); hero subtext lightened.
+- **Contact form**: cleaner inputs (1px slate borders, 8px radius, white bg, soft focus ring) replacing bulky light-blue `border-2` style.
+- **Footer**: removed "S Sanath is a sole proprietorship" / "Entity: S Sanath (Sole Proprietorship)" from the footer; GSTIN kept once. Legal entity definition remains in Terms/Privacy where it belongs.
+
+## Lighthouse after-scores (local production build)
+
+| Page | Accessibility | Best Practices | SEO |
+|---|---|---|---|
+| / (before → after) | 90 → **95** | 100 → **100** | 83 → **100** |
+| /contact | **95** | **100** | **100** |
+| /terms | **96** | **100** | **100** |
+| /blog | **95** | **100** | **100** |
+
+`npm audit`: **0 vulnerabilities**. `npm run lint`: **0 problems**. `npm run build`: clean.
