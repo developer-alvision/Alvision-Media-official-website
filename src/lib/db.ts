@@ -66,7 +66,7 @@ const defaultData: DatabaseSchema = {
       category: 'marketing',
       content: 'Email open rates are hovering around 15%, while WhatsApp messages enjoy an astounding 98% open rate. For D2C brands, this represents a massive opportunity to drive direct sales, recover abandoned carts, and offer rapid support. In this guide, we outline our WhatsApp Automation pipeline using official Meta Cloud API, building smart opt-in templates, and optimizing broadcasts so that they do not feel spammy.',
       author: 'Marketing Desk',
-      image_url: '/images/service_whatsapp.webp',
+      image_url: '/images/service_whatsapp_v2.webp',
       published_at: '2026-07-03T10:00:00.000Z'
     },
     {
@@ -150,7 +150,7 @@ const defaultData: DatabaseSchema = {
       client_name: 'Preetham Infra Constructions Company',
       metrics: '10M Reach, 350% Lead Growth',
       description: 'Engineered high-performance web platforms and multi-channel campaign strategies for enterprise infrastructure developments.',
-      image_url: '/images/case_skincare_web.webp',
+      image_url: '/images/case_infra.webp',
       case_study_content: 'Leveraged native distribution channels and Web Tech infrastructure to introduce digital property suites, scaling qualified lead inquiries and achieving 10M+ total audience reach.',
       created_at: '2026-06-15T00:00:00.000Z'
     },
@@ -183,7 +183,7 @@ const defaultData: DatabaseSchema = {
       client_name: 'Jyothi Dental Hospital',
       metrics: '180% Monthly Appointments',
       description: 'Local search campaign strategy and high-intent Google Ads performance setup for dental health services.',
-      image_url: '/images/case_cart_recovery.webp',
+      image_url: '/images/case_dental.webp',
       case_study_content: 'Implemented geo-targeted search campaigns and streamlined WhatsApp booking flows, significantly reducing missed appointments and increasing patient volume.',
       created_at: '2026-07-02T00:00:00.000Z'
     }

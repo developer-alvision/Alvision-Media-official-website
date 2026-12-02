@@ -120,7 +120,7 @@ export default function ContactPage() {
       <ScrollReveal variant="scale" delay={300} duration={800} className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 relative z-10" as="div">
         <div className="h-[220px] md:h-[300px] rounded-3xl overflow-hidden border border-slate-800 shadow-md p-2 bg-slate-900">
           <img 
-            src="/images/contact_office_banner.webp" 
+            src="/images/contact_office_banner_v2.webp"
             alt="Alvision Creative Consulting Office Studio" 
             className="w-full h-full object-cover rounded-2xl pointer-events-none"
           />

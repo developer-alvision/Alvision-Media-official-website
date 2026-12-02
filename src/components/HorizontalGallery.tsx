@@ -7,12 +7,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 const projects = [
-  { title: 'Preetham Infra Campaign', category: 'Web Tech & Campaign', year: '2024', metric: '10M Reach', image: '/images/hero_cinematic_studio.webp', width: 400, height: 400, yOffset: 0 },
-  { title: 'Slam Book Tamil', category: 'Content Production', year: '2024', metric: '18.5M Views', image: '/images/case_influencer_food.webp', width: 320, height: 450, yOffset: 40 },
+  { title: 'Preetham Infra Campaign', category: 'Web Tech & Campaign', year: '2024', metric: '10M Reach', image: '/images/case_infra.webp', width: 400, height: 400, yOffset: 0 },
+  { title: 'Slam Book Tamil', category: 'Content Production', year: '2024', metric: '18.5M Views', image: '/images/case_interview_studio.webp', width: 320, height: 450, yOffset: 40 },
   { title: 'WhatsApp Automation', category: 'Performance Marketing', year: '2024', metric: '22% Recovery', image: '/images/case_cart_recovery.webp', width: 450, height: 350, yOffset: -20 },
   { title: 'Tamil Influencer Campaign', category: 'Influencer Marketing', year: '2023', metric: '4.5M Reach', image: '/images/service_influencer.webp', width: 350, height: 380, yOffset: 60 },
   { title: 'Healthcare Lead Strategy', category: 'Healthcare Acquisition', year: '2024', metric: 'Multi-Channel', image: '/images/service_google_ads.webp', width: 420, height: 420, yOffset: -10 },
-  { title: 'D2C Skincare Launch', category: 'Web Development', year: '2024', metric: '0.9s Load', image: '/images/service_web.webp', width: 380, height: 360, yOffset: 30 }
+  { title: 'D2C Skincare Launch', category: 'Web Development', year: '2024', metric: '0.9s Load', image: '/images/case_skincare_web.webp', width: 380, height: 360, yOffset: 30 }
 ];
 
 export default function HorizontalGallery() {

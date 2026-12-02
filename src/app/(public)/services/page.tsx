@@ -109,7 +109,7 @@ export default function ServicesPage() {
         'Advanced Broadcasting Analytics'
       ],
       deliverable: 'Custom automated chatbot, opt-in popups, campaign dashboard access, weekly performance reports.',
-      image: '/images/service_whatsapp.webp'
+      image: '/images/service_whatsapp_v2.webp'
     },
     {
       id: 'influencer',

@@ -49,7 +49,7 @@ export default function AboutPage() {
       <ScrollReveal variant="scale" delay={300} duration={800} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 relative z-10" as="div">
         <div className="h-[280px] md:h-[450px] rounded-3xl overflow-hidden border border-slate-800 shadow-md p-2.5 bg-slate-900">
           <img 
-            src="/images/about_story_banner.webp" 
+            src="/images/about_story_banner_v2.webp"
             alt="Alvision Creative Brainstorming Meeting Studio" 
             className="w-full h-full object-cover rounded-2xl pointer-events-none"
           />
