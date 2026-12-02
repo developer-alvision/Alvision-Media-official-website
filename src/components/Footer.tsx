@@ -57,7 +57,7 @@ export default function Footer() {
               <BrandLockup />
             </Link>
             <p className="text-xs text-slate-400 max-w-md font-inter leading-relaxed">
-              Alvision Media solves the challenges effectively for reaching and engaging target audiences, maximizing brand visibility and driving business growth through strategic planning and execution across digital channels and native media networks.
+              Alvision Media is a digital marketing agency in Madanapalle, Andhra Pradesh — video editing, content production, camera & event promotion, influencer campaigns and web development. We build brand visibility and drive business growth through strategic planning and execution across digital channels and native media networks.
             </p>
 
             {/* Social Icons */}

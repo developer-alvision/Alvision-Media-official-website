@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Digital Marketing Services — Social, Influencer, Ads & Web',
+  title: 'Digital Marketing Services in Madanapalle — Video Editing, Events & Ads',
   description:
-    'Explore Alvision Media services: social media marketing, influencer campaigns, Google Ads, web development, content production and WhatsApp marketing for growing brands.',
+    'Digital marketing services in Madanapalle, Andhra Pradesh: social media marketing, video editing & content production, camera & event promotion, influencer campaigns, Google Ads, web development and WhatsApp marketing for businesses across AP and India.',
   alternates: { canonical: '/services' },
   openGraph: {
-    title: 'Digital Marketing Services — Alvision Media',
+    title: 'Digital Marketing Services in Madanapalle — Alvision Media',
     description:
-      'Social media marketing, influencer campaigns, Google Ads, web development, content production and WhatsApp marketing.',
+      'Social media marketing, video editing, event promotion, influencer campaigns, Google Ads, web development and WhatsApp marketing.',
   },
 };
 

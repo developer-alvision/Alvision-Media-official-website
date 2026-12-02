@@ -19,11 +19,11 @@ const SITE_URL = "https://www.alvisionmedia.com";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Alvision Media | Digital Marketing & Creator Network in India",
+    default: "Digital Marketing Agency in Madanapalle | Alvision Media",
     template: "%s | Alvision Media",
   },
   description:
-    "Digital marketing agency & YouTube creator network in India — influencer campaigns, social media, Google Ads, web development & WhatsApp marketing that grow brands.",
+    "Digital marketing agency in Madanapalle, Andhra Pradesh — video editing, content production, camera & event promotion, influencer campaigns, Google Ads, web development and YouTube creator network. Alvision Media grows brands locally and across India.",
   keywords: ["Digital Studio", "Media House", "Content Production", "Influencer Campaigns", "Social Media Strategy", "Performance Marketing"],
   authors: [{ name: "S Sanath" }, { name: "Alvision Media" }],
   creator: "S Sanath",
@@ -35,9 +35,9 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: SITE_URL,
     siteName: "Alvision Media",
-    title: "Alvision Media | Digital Marketing & Creator Network in India",
+    title: "Digital Marketing Agency in Madanapalle | Alvision Media",
     description:
-      "Stories that travel beyond screens. Content, campaigns and experiences that help ambitious brands grow.",
+      "Video editing, content production, camera & event promotion, influencer campaigns and web development — Alvision Media, Madanapalle, Andhra Pradesh.",
     images: [
       {
         url: "/images/alvision-media-hd-logo.png",
@@ -49,9 +49,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Alvision Media | Digital Marketing & Creator Network in India",
+    title: "Digital Marketing Agency in Madanapalle | Alvision Media",
     description:
-      "Stories that travel beyond screens. Content, campaigns and experiences that help ambitious brands grow.",
+      "Video editing, content production, camera & event promotion, influencer campaigns and web development — Alvision Media, Madanapalle, Andhra Pradesh.",
     images: ["/images/alvision-media-hd-logo.png"],
   },
   icons: {
@@ -66,12 +66,17 @@ export const metadata: Metadata = {
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": "ProfessionalService",
+  "@id": `${SITE_URL}/#organization`,
   name: "Alvision Media",
   url: SITE_URL,
+  image: `${SITE_URL}/images/alvision-media-hd-logo.png`,
   logo: `${SITE_URL}/images/alvision-media-hd-logo.png`,
+  description:
+    "Digital marketing agency in Madanapalle offering video editing, content production, camera & event promotion, influencer campaigns, Google Ads, web development and YouTube creator network services.",
   email: "hello@alvisionmedia.com",
   telephone: "+91 62629 49423",
+  priceRange: "₹₹",
   address: {
     "@type": "PostalAddress",
     streetAddress: "Revenue Ward, 17/91-4-9, Rajeev Nagar Rd, New Eastpeta, Nemali Nagar",
@@ -80,6 +85,28 @@ const organizationJsonLd = {
     postalCode: "517325",
     addressCountry: "IN",
   },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 13.5839,
+    longitude: 78.4997,
+  },
+  areaServed: [
+    { "@type": "City", name: "Madanapalle" },
+    { "@type": "State", name: "Andhra Pradesh" },
+    { "@type": "Country", name: "India" },
+  ],
+  knowsAbout: [
+    "Digital Marketing",
+    "Video Editing",
+    "Content Production",
+    "Event Promotion",
+    "Event Coverage",
+    "Influencer Marketing",
+    "Social Media Marketing",
+    "Google Ads",
+    "Web Development",
+    "YouTube Channel Growth",
+  ],
   sameAs: [
     "https://www.instagram.com/alvisionmedia/",
     "https://www.facebook.com/profile.php?id=61555940187223",

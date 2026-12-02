@@ -73,7 +73,7 @@ export default function HomePage() {
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/20 backdrop-blur-md mb-6 shadow-sm">
               <span className="w-2 h-2 rounded-full bg-sky-400 animate-pulse" />
               <span className="text-[11px] font-bold tracking-[0.3em] uppercase text-sky-300 font-inter">
-                Alvision Media
+                Alvision Media · Madanapalle
               </span>
             </div>
           </ScrollReveal>
@@ -89,7 +89,7 @@ export default function HomePage() {
 
           <ScrollReveal variant="fade-up" delay={300} duration={800}>
             <p className="max-w-2xl text-slate-300 text-base sm:text-lg md:text-xl font-inter leading-relaxed font-normal mb-10">
-              Digital marketing, creative content and web solutions that help businesses grow.
+              A digital marketing agency in Madanapalle — video editing, content production, camera & event promotion, influencer campaigns and web development that help businesses grow.
             </p>
           </ScrollReveal>
 
