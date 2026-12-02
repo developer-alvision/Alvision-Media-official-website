@@ -50,3 +50,21 @@ Pre-change backup: `C:\Users\admin\Downloads\Alvision-Media-backup-2026-12-02`
 | /blog | **95** | **100** | **100** |
 
 `npm audit`: **0 vulnerabilities**. `npm run lint`: **0 problems**. `npm run build`: clean.
+
+## 2026-12-02 — later changes (deployed)
+
+### `47d4e75` — Client Goals card photos
+- Added real photos to all 6 "02 Strategic Roadmap" (ClientGoals) cards: brand awareness (megaphone), hospital CRM (healthcare worker on phone), doctor video (camera), Google visibility (Maps on phone), lead generation (analytics laptop), maternity care (ultrasound). Free-license Pexels images, WebP 800×500 q80, 15–31 KB each, in `public/images/goals/`.
+- Card redesign: photo header with gradient fade, watermark number over image, icon chip overlapping (`-mt-7`).
+- Fixed duplicate `id="our-work"` (gallery section owns it now; anchor div removed from ClientGoals).
+
+### `07db667` — Admin panel removed (owner decision)
+- Deleted: all `/admin` pages, `src/lib/session.ts`, `/api/auth`, `/api/leads`, `/api/stats`, `/api/careers`, `bcryptjs` dependency.
+- Kept: `/api/blogs` + `/api/portfolio` as public read-only GETs (blog/portfolio pages depend on them); proxy rate limiting + security headers.
+- `src/lib/db.ts` slimmed to a read-only content layer (blogs/channels/portfolio).
+- **No environment variables required anymore** (`AUTH_SECRET` obsolete). Content edits go through `database.json`.
+- Verified live: `/admin/login` → 404; blog, blog posts, portfolio, sitemap all 200.
+
+### `cfc61eb` — Home page content tweaks (owner request)
+- HQ Address card image replaced: generic studio banner (`about_story_banner.webp`) → behind-the-scenes production shoot photo (`hq_studio_banner.webp`, Pexels, WebP 45 KB).
+- Removed the "OUR CLIENTS / Clients & Partners" badge section entirely (no `#clients` links existed).
