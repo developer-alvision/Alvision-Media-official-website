@@ -87,8 +87,8 @@ const organizationJsonLd = {
   },
   geo: {
     "@type": "GeoCoordinates",
-    latitude: 13.5839,
-    longitude: 78.4997,
+    latitude: 13.555824,
+    longitude: 78.5014943,
   },
   areaServed: [
     { "@type": "City", name: "Madanapalle" },

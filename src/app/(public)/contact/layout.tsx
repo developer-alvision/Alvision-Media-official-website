@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Contact Us — Start a Project',
+  title: 'Contact — Digital Marketing Agency in Madanapalle',
   description:
-    'Get in touch with Alvision Media for projects, sponsorships and creator partnerships. WhatsApp, email or phone — we reply within 24 hours.',
+    'Contact Alvision Media, digital marketing agency in Madanapalle, Andhra Pradesh. Video editing, event promotion, influencer campaigns and web development projects — WhatsApp, email or phone; we reply within 24 hours.',
   alternates: { canonical: '/contact' },
   openGraph: {
-    title: 'Contact Alvision Media — Start a Project',
+    title: 'Contact Alvision Media — Digital Marketing Agency in Madanapalle',
     description:
-      'Projects, sponsorships and creator partnerships — reach us on WhatsApp, email or phone.',
+      'Video editing, event promotion, influencer campaigns and web development — reach our Madanapalle studio on WhatsApp, email or phone.',
   },
 };
 

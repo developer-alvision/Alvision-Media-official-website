@@ -150,6 +150,9 @@ export default function HomePage() {
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed font-inter">
                 Backed by a passionate creative team and collaborations with talented creators, we solve client acquisition challenges by pairing strategic planning and production with our direct distribution network.
               </p>
+              <p className="text-slate-300 text-sm sm:text-base leading-relaxed font-inter">
+                Based in Madanapalle, Andhra Pradesh, we work with local businesses and brands across India — handling everything from video editing and camera coverage to event promotion, marketing campaigns and web development.
+              </p>
 
               {/* Verified Performance Stats Grid */}
               <div className="pt-4 grid grid-cols-2 gap-4">
