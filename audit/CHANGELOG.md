@@ -91,3 +91,13 @@ Full visual audit of every image on the site against its content. Replaced:
 - **Added `ContactPoint`** schema (phone, email, sales, areaServed IN).
 - **robots.txt cleaned**: removed stale `Disallow: /admin/` (admin panel was removed in `07db667`).
 - Remaining backlink work is **off-page** (directories, profiles, client links, outreach) — see the action plan delivered with this change.
+
+### `3570b77` — Local SEO: Madanapalle search targeting
+Goal: appear in Google searches like "digital marketing agency in Madanapalle", "video editors in Madanapalle", "event promotion Madanapalle".
+- **Homepage title/description** now leads with "Digital Marketing Agency in Madanapalle" (fixed in `(public)/layout.tsx`, which was overriding the root metadata).
+- **Hero subtitle** rewritten with local keywords: video editing, content production, camera & event promotion, influencer campaigns, web development.
+- **Hero badge** shows "Alvision Media · Madanapalle".
+- **Footer brand paragraph** (every page) now includes the full local keyword sentence.
+- **Services page** title/description localized ("Digital Marketing Services in Madanapalle — Video Editing, Events & Ads").
+- **Schema upgraded**: `Organization` → `ProfessionalService` (LocalBusiness subtype) with GeoCoordinates, areaServed (Madanapalle / Andhra Pradesh / India), and `knowsAbout` (video editing, event promotion, influencer marketing, etc.).
+- Off-page to-dos for the owner: Google Business Profile (critical for the local map pack), JustDial/Sulekha listings, client backlinks.
