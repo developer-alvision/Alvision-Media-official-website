@@ -79,12 +79,17 @@ h1, h2, h3, h4, h5, h6 {
   opacity: 0.015;
 }
 
-/* Premium Dark Glass Panel Overlay */
-.glass-panel {
-  background: rgba(15, 23, 42, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(56, 189, 248, 0.2);
+/* Premium Glass Panel Overlay.
+   Wrapped in @layer components so Tailwind utilities (e.g. bg-white on light
+   cards) can override the dark fallback background — without the layer, this
+   unlayered rule beat every utility and rendered light cards dark. */
+@layer components {
+  .glass-panel {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+  }
 }
 
 /* Luxury text gradients */

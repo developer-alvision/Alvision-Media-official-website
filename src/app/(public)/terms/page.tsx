@@ -29,7 +29,7 @@ export default function TermsPage() {
             </h1>
           </ScrollReveal>
           <ScrollReveal variant="fade-up" delay={200} duration={700}>
-            <p className="max-w-2xl mx-auto text-slate-500 text-sm md:text-base leading-relaxed font-inter">
+            <p className="max-w-2xl mx-auto text-slate-400 text-sm md:text-base leading-relaxed font-inter">
               Welcome to Alvision Media. These terms outline the rules, regulations, and agreements for utilizing our website, brand assets, and studio consultation services.
             </p>
           </ScrollReveal>
@@ -135,7 +135,7 @@ export default function TermsPage() {
               <div className="bg-sky-50/50 p-6 rounded-2xl border border-sky-100 flex flex-col sm:flex-row gap-6 justify-between items-start sm:items-center">
                 <div className="space-y-1">
                   <h3 className="font-manrope font-bold text-sm text-studio-deep-dark">Need Legal Clarification?</h3>
-                  <p className="text-[11px] text-slate-500 font-inter">Contact our administrative office for official requests or legal notices.</p>
+                  <p className="text-[11px] text-slate-400 font-inter">Contact our administrative office for official requests or legal notices.</p>
                 </div>
                 <div className="space-y-2 shrink-0">
                   <div className="flex items-center gap-2 text-xs font-semibold text-studio-deep-dark">
@@ -144,7 +144,7 @@ export default function TermsPage() {
                       hello@alvisionmedia.com
                     </a>
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-slate-500">
+                  <div className="flex items-center gap-2 text-xs text-slate-400">
                     <MapPin size={14} className="text-alvision-blue" />
                     <span>Madanapalle, Andhra Pradesh</span>
                   </div>

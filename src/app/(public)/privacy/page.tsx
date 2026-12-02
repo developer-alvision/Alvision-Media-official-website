@@ -29,7 +29,7 @@ export default function PrivacyPage() {
             </h1>
           </ScrollReveal>
           <ScrollReveal variant="fade-up" delay={200} duration={700}>
-            <p className="max-w-2xl mx-auto text-slate-500 text-sm md:text-base leading-relaxed font-inter">
+            <p className="max-w-2xl mx-auto text-slate-400 text-sm md:text-base leading-relaxed font-inter">
               At Alvision Media, we are committed to safeguarding your privacy. This policy explains how we collect, process, and protect your personal information when you engage with our website and digital studio services.
             </p>
           </ScrollReveal>
@@ -127,7 +127,7 @@ export default function PrivacyPage() {
               <div className="bg-sky-50/50 p-6 rounded-2xl border border-sky-100 flex flex-col sm:flex-row gap-6 justify-between items-start sm:items-center">
                 <div className="space-y-1">
                   <h3 className="font-manrope font-bold text-sm text-studio-deep-dark">Have Questions or Requests?</h3>
-                  <p className="text-[11px] text-slate-500 font-inter">Contact our data privacy desk for queries or to request deletion of your information.</p>
+                  <p className="text-[11px] text-slate-400 font-inter">Contact our data privacy desk for queries or to request deletion of your information.</p>
                 </div>
                 <div className="space-y-2 shrink-0">
                   <div className="flex items-center gap-2 text-xs font-semibold text-studio-deep-dark">
@@ -136,7 +136,7 @@ export default function PrivacyPage() {
                       hello@alvisionmedia.com
                     </a>
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-slate-500">
+                  <div className="flex items-center gap-2 text-xs text-slate-400">
                     <MapPin size={14} className="text-alvision-blue" />
                     <span>Madanapalle, Andhra Pradesh</span>
                   </div>

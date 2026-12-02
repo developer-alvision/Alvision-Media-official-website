@@ -90,10 +90,10 @@ export default function ContactPage() {
   };
 
   const inputClasses = (field: keyof FormFields) =>
-    `w-full rounded-xl border-2 bg-slate-50/50 px-4 py-3.5 text-sm text-slate-900 placeholder:text-slate-400 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-sky-300/50 focus:bg-white shadow-sm ${
+    `w-full rounded-lg border bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-sky-100 focus:border-alvision-blue shadow-xs ${
       errors[field]
-        ? 'border-red-300 focus:border-red-400 focus:ring-red-100'
-        : 'border-sky-200/70 focus:border-sky-400'
+        ? 'border-red-400 focus:border-red-500 focus:ring-red-100'
+        : 'border-slate-300 hover:border-slate-400'
     }`;
 
   return (
@@ -206,7 +206,7 @@ export default function ContactPage() {
             </ScrollReveal>
 
             <ScrollReveal variant="fade-left" delay={150} duration={700} className="lg:col-span-7" as="div">
-              <div className="glass-panel p-6 md:p-10 rounded-3xl border-2 border-sky-200/80 shadow-lg shadow-sky-100/30 bg-white card-hover-tilt">
+              <div className="p-6 md:p-10 rounded-3xl border border-slate-200 shadow-xl shadow-slate-200/60 bg-white card-hover-tilt">
                 {formSubmitted ? (
                   <div className="text-center py-16 flex flex-col items-center bg-white">
                     <div className="w-16 h-16 rounded-full bg-alvision-blue/10 flex items-center justify-center text-alvision-blue mb-6">
@@ -291,13 +291,13 @@ export default function ContactPage() {
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-3 p-4 bg-white border border-sky-100 rounded-xl max-w-sm shadow-sm">
+                    <div className="flex items-center gap-3 p-4 bg-slate-50 border border-slate-200 rounded-lg max-w-sm">
                       <input
                         type="checkbox"
                         id="captcha"
                         checked={captchaChecked}
                         onChange={(e) => setCaptchaChecked(e.target.checked)}
-                        className="w-5 h-5 rounded border-sky-100 text-alvision-blue bg-white focus:ring-alvision-blue/30 focus:ring-2 cursor-pointer"
+                        className="w-5 h-5 rounded border-slate-300 text-alvision-blue bg-white focus:ring-alvision-blue/30 focus:ring-2 cursor-pointer"
                       />
                       <label htmlFor="captcha" className="text-xs text-slate-655 select-none cursor-pointer flex items-center gap-1.5 font-inter">
                         I am a real brand or creator representative

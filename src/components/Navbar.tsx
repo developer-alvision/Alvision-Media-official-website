@@ -84,6 +84,7 @@ export default function Navbar() {
   };
 
   return (
+    <>
     <header
       role="banner"
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
@@ -163,53 +164,57 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-0 top-[68px] bg-[#0B0F17] z-[60] border-t border-slate-800 flex flex-col justify-between py-12 px-8 animate-in fade-in slide-in-from-top-3 duration-300">
-          <nav role="navigation" aria-label="Mobile navigation" className="flex flex-col space-y-6">
-            {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                onClick={() => setMobileMenuOpen(false)}
-                href={link.path}
-                className={`text-2xl font-bold font-manrope tracking-wide border-b border-slate-700 pb-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
-                  isActive(link.path) ? 'text-sky-400' : 'text-white hover:text-white'
-                }`}
-              >
-                {link.name}
-              </Link>
-            ))}
-          </nav>
-          
-          <div className="space-y-4">
-            {/* Mobile Social Icons */}
-            <div className="flex items-center justify-center gap-3 py-2">
-              {socialLinks.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target={s.href.startsWith('http') ? '_blank' : undefined}
-                  rel={s.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  aria-label={s.label}
-                  className={`w-10 h-10 rounded-xl border border-slate-600 bg-slate-800 flex items-center justify-center text-slate-200 transition-all duration-200 ${s.color}`}
-                >
-                  {s.icon}
-                </a>
-              ))}
-            </div>
+    </header>
+
+    {/* Mobile Drawer - rendered OUTSIDE <header> because the header's
+        backdrop-blur would otherwise become the containing block for this
+        fixed-position panel and collapse it to the header's own box. */}
+    {mobileMenuOpen && (
+      <div className="md:hidden fixed inset-0 top-[68px] bg-[#0B0F17] z-[60] border-t border-slate-800 flex flex-col justify-between py-12 px-8 overflow-y-auto">
+        <nav role="navigation" aria-label="Mobile navigation" className="flex flex-col space-y-6">
+          {navLinks.map((link) => (
             <Link
+              key={link.path}
               onClick={() => setMobileMenuOpen(false)}
-              href="/contact"
-              className="w-full text-center py-4 block font-manrope font-bold text-xs uppercase tracking-widest text-slate-950 bg-sky-400 hover:bg-sky-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded-xl"
+              href={link.path}
+              className={`text-2xl font-bold font-manrope tracking-wide border-b border-slate-700 pb-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                isActive(link.path) ? 'text-sky-400' : 'text-white hover:text-sky-300'
+              }`}
             >
-              Let&apos;s Talk
+              {link.name}
             </Link>
-            <div className="text-[9px] text-slate-500 font-inter text-center">
-              © {new Date().getFullYear()} Alvision Media.
-            </div>
+          ))}
+        </nav>
+
+        <div className="space-y-4 pt-8">
+          {/* Mobile Social Icons */}
+          <div className="flex items-center justify-center gap-3 py-2">
+            {socialLinks.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target={s.href.startsWith('http') ? '_blank' : undefined}
+                rel={s.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                aria-label={s.label}
+                className={`w-10 h-10 rounded-xl border border-slate-600 bg-slate-800 flex items-center justify-center text-slate-200 transition-all duration-200 ${s.color}`}
+              >
+                {s.icon}
+              </a>
+            ))}
+          </div>
+          <Link
+            onClick={() => setMobileMenuOpen(false)}
+            href="/contact"
+            className="w-full text-center py-4 block font-manrope font-bold text-xs uppercase tracking-widest text-slate-950 bg-sky-400 hover:bg-sky-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded-xl"
+          >
+            Let&apos;s Talk
+          </Link>
+          <div className="text-[9px] text-slate-500 font-inter text-center">
+            © {new Date().getFullYear()} Alvision Media.
           </div>
         </div>
-      )}
-    </header>
+      </div>
+    )}
+    </>
   );
 }
