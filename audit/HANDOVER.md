@@ -6,19 +6,20 @@
 branded 404, admin login without the old simulator. `database.json` was removed
 from the GitHub repo entirely (it contained personal data).
 
-## 1. Before deploying (required)
+**UPDATE (2026-12-02, later):** The admin panel was removed entirely at the
+owner's request — `/admin` pages, auth/session system, and all admin-only API
+routes are gone. Public read endpoints (`/api/blogs`, `/api/portfolio`) remain
+for the blog and portfolio pages. **`AUTH_SECRET` is no longer needed** — no
+env vars are required. Blog/portfolio content is managed by editing
+`database.json` (or ask a developer). The HorizontalGallery scroll section and
+Client Goals card photos were also (re)added.
 
-### a) Set `AUTH_SECRET` in Vercel — REQUIRED
-Admin sessions are signed with this secret. Without it the site logs a warning and uses an
-**insecure fallback** (anyone could forge admin cookies if they knew it).
+### a) ~~Set `AUTH_SECRET` in Vercel~~ — OBSOLETE
+The admin panel and session system were removed (see update above). No environment
+variables are required anymore.
 
-1. Generate a secret (any machine): `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`
-2. Vercel → your project → Settings → Environment Variables → add `AUTH_SECRET` (all environments).
-3. Redeploy after adding.
-
-### b) Rotate admin passwords (recommended)
-Seed logins exist for 4 roles. Change them before/soon after go-live: sign in, or edit the
-seed hashes in `src/lib/db.ts` (bcrypt, cost 10). Do not reuse the seed passwords in production.
+### b) ~~Rotate admin passwords~~ — OBSOLETE
+There are no logins anymore.
 
 ## 2. Things needing your real values
 
@@ -41,11 +42,12 @@ seed hashes in `src/lib/db.ts` (bcrypt, cost 10). Do not reuse the seed password
 
 ## 4. Deploy checklist
 
-1. (above) `AUTH_SECRET` set in Vercel
-2. Merge `fix/audit-2026-12` → `master` (or I can push the branch — say the word)
-3. Vercel redeploys automatically on merge
+1. ~~`AUTH_SECRET` set in Vercel~~ — no longer needed (admin removed)
+2. ~~Merge branch~~ — done, deployed
+3. Vercel redeploys automatically on every push to `main`
 4. After deploy, verify on the live site:
-   - `/admin/login` loads, login works, wrong password rejected
+   - `/admin/*` returns 404 (panel removed)
+   - Blog and portfolio pages still load their content
    - Mobile menu opens opaque
    - View-source on home: canonical + OG tags + JSON-LD present
    - `https://www.alvisionmedia.com/sitemap.xml` lists blog posts

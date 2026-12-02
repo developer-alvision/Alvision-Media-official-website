@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { verifySessionToken, SESSION_COOKIE_NAME } from '@/lib/session';
 
 // Simplistic in-memory rate limiter cache for edge proxy
 const ipCache = new Map<string, Array<number>>();
@@ -8,10 +7,9 @@ const RATE_LIMIT_WINDOW = 60000; // 1 minute
 const MAX_REQUESTS_PER_WINDOW = 100; // Allow max 100 requests per minute per IP
 
 export async function proxy(request: NextRequest) {
-  const pathname = request.nextUrl.pathname;
   const ip = request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip') || '127.0.0.1';
 
-  // 1. Rate Limiting Check
+  // Rate Limiting Check
   const now = Date.now();
   let timestamps = ipCache.get(ip) || [];
 
@@ -27,24 +25,6 @@ export async function proxy(request: NextRequest) {
 
   timestamps.push(now);
   ipCache.set(ip, timestamps);
-
-  // 2. Authentication Check for Admin Dashboard Routes
-  // The session cookie is cryptographically signed (see src/lib/session.ts);
-  // an unauthenticated or forged cookie is redirected to the login page.
-  if (
-    pathname.startsWith('/admin') &&
-    pathname !== '/admin/login' &&
-    !pathname.startsWith('/admin/_next')
-  ) {
-    const session = await verifySessionToken(request.cookies.get(SESSION_COOKIE_NAME)?.value);
-
-    if (!session) {
-      const loginUrl = new URL('/admin/login', request.url);
-      const response = NextResponse.redirect(loginUrl);
-      response.cookies.delete(SESSION_COOKIE_NAME);
-      return response;
-    }
-  }
 
   // Set security headers
   const response = NextResponse.next();
