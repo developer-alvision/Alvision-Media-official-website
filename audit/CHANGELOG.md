@@ -71,3 +71,4 @@ Pre-change backup: `C:\Users\admin\Downloads\Alvision-Media-backup-2026-12-02`
 
 ### `4625436` — Text brand lockup
 - Replaced the image-based navbar/footer logo with a pure text lockup: "ALVISION MEDIA" (white + sky-400) and the tagline **"Digital Brilliance Delivered"** in white underneath — the tagline was missing from the rendered logo. The old inverted-PNG approach turned the logo's text into a white blob; no raster logo image is used in the chrome anymore (404 page updated too).
+- Follow-up (`a5ef431`): added the blue "A" emblem back beside the text — cropped from the master logo into a standalone transparent `alvision-mark.png` (14 KB), so the icon, wordmark, and tagline all render cleanly on dark backgrounds.
