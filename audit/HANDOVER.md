@@ -1,8 +1,10 @@
 # Handover — Post-Audit Deployment & Manual Actions
 
-Everything code-side is done and committed on branch `fix/audit-2026-12`. These are the
-things that **require your accounts, credentials, or decisions** — I cannot (and should not)
-do them for you.
+**STATUS: DEPLOYED.** All fix commits were merged to `main` on GitHub
+(2026-12-02) and Vercel auto-deployed them. Verified live: new robots.txt/sitemap
+(14 URLs), CSP/HSTS/Permissions-Policy headers, updated footer, terms page,
+branded 404, admin login without the old simulator. `database.json` was removed
+from the GitHub repo entirely (it contained personal data).
 
 ## 1. Before deploying (required)
 
