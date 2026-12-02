@@ -2,8 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import { 
-  Plus, Check, ChevronRight, ChevronLeft, Trash2, Mail, 
-  MessageSquare, UserCircle, Briefcase, Lock, AlertCircle 
+  ChevronRight, Trash2, Mail, 
+  Briefcase, Lock, AlertCircle 
 } from 'lucide-react';
 
 interface Lead {
@@ -21,33 +21,31 @@ interface Lead {
 export default function AdminCRMPage() {
   const [leads, setLeads] = useState<Lead[]>([]);
   const [loading, setLoading] = useState(true);
-  const [userRole, setUserRole] = useState<string>('');
+  const [userRole] = useState<string>(() => {
+    if (typeof window === 'undefined') return '';
+    const session = localStorage.getItem('alvision_user');
+    return session ? (JSON.parse(session).role as string) ?? '' : '';
+  });
   const [selectedLead, setSelectedLead] = useState<Lead | null>(null);
 
   useEffect(() => {
-    // Check role
-    const session = localStorage.getItem('alvision_user');
-    if (session) {
-      const u = JSON.parse(session);
-      setUserRole(u.role);
-    }
+    let cancelled = false;
 
-    fetchLeads();
-  }, []);
-
-  const fetchLeads = async () => {
-    try {
-      const res = await fetch('/api/leads');
-      if (res.ok) {
-        const data = await res.json();
-        setLeads(data);
+    (async () => {
+      try {
+        const res = await fetch('/api/leads');
+        if (!cancelled && res.ok) {
+          setLeads(await res.json());
+        }
+      } catch (error) {
+        console.error('Failed to load leads', error);
+      } finally {
+        if (!cancelled) setLoading(false);
       }
-    } catch (error) {
-      console.error('Failed to load leads', error);
-    } finally {
-      setLoading(false);
-    }
-  };
+    })();
+
+    return () => { cancelled = true; };
+  }, []);
 
   const updateStatus = async (id: string, status: Lead['status']) => {
     try {

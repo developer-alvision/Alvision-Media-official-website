@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { Calendar, User, ArrowLeft, BookOpen, Clock, Tag } from 'lucide-react';
+import { Calendar, User, ArrowLeft, Clock, Tag } from 'lucide-react';
 import { db } from '@/lib/db';
 
 interface PageProps {

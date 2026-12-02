@@ -24,7 +24,7 @@ export default function AdminLayout({
   const pathname = usePathname();
   const router = useRouter();
   
-  const [currentUser, setCurrentUser] = useState<SimulatedUser | null>(() => {
+  const [currentUser] = useState<SimulatedUser | null>(() => {
     if (typeof window === 'undefined') return null;
     const sessionData = localStorage.getItem('alvision_user');
     return sessionData ? JSON.parse(sessionData) : null;

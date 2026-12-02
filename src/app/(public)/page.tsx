@@ -32,6 +32,13 @@ export default function HomePage() {
   const handleContactSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
+
+    // Honeypot: hidden field that only bots fill in. Silently "succeed".
+    if ((formData.get('company_website') || '').toString().trim() !== '') {
+      setFormSubmitted(true);
+      return;
+    }
+
     const name = formData.get('name') || '';
     const email = formData.get('email') || '';
     const service = formData.get('service') || '';
@@ -39,7 +46,7 @@ export default function HomePage() {
     
     const text = `Hello Alvision Media, I am ${name}. Email: ${email}. Service: ${service}. Message: ${message}`;
     const whatsappUrl = `https://wa.me/916262949423?text=${encodeURIComponent(text)}`;
-    window.open(whatsappUrl, '_blank');
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     
     setFormSubmitted(true);
   };
@@ -171,7 +178,7 @@ export default function HomePage() {
             <ScrollReveal variant="fade-left" delay={200} className="lg:col-span-6">
               <div className="relative rounded-3xl overflow-hidden border border-slate-800 shadow-lg p-2 bg-slate-900">
                 <img 
-                  src="/images/about_story_banner.png" 
+                  src="/images/about_story_banner.webp" 
                   alt="Alvision Media Production Studio" 
                   className="w-full h-[400px] md:h-[500px] object-cover rounded-2xl"
                 />
@@ -324,8 +331,8 @@ export default function HomePage() {
                     <div className="w-16 h-16 rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center mb-4">
                       <CheckCircle size={32} />
                     </div>
-                    <h3 className="font-manrope font-bold text-2xl text-white mb-2">Message Delivered!</h3>
-                    <p className="text-slate-300 text-sm font-inter">Thank you for reaching out. We will get back to you shortly.</p>
+                    <h3 className="font-manrope font-bold text-2xl text-white mb-2">Almost done!</h3>
+                    <p className="text-slate-300 text-sm font-inter">We have opened WhatsApp with your message pre-filled — just press send there and our team will reply shortly. If it did not open, message us directly at +91 62629 49423.</p>
                     <button 
                       onClick={() => setFormSubmitted(false)}
                       className="mt-6 text-xs text-sky-400 underline font-semibold"
@@ -335,33 +342,42 @@ export default function HomePage() {
                   </div>
                 ) : (
                   <form onSubmit={handleContactSubmit} className="space-y-6">
+                    {/* Honeypot field - hidden from humans, catches bots */}
+                    <div className="hidden" aria-hidden="true">
+                      <label htmlFor="company_website">Company website (leave blank)</label>
+                      <input type="text" id="company_website" name="company_website" tabIndex={-1} autoComplete="off" />
+                    </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                       <div>
-                        <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2 font-inter">Your Name *</label>
+                        <label htmlFor="contact-name" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2 font-inter">Your Name *</label>
                         <input 
                           type="text" 
+                          id="contact-name"
                           name="name"
                           required 
                           placeholder="Name" 
+                          autoComplete="name"
                           className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-500/20"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2 font-inter">Your Email *</label>
+                        <label htmlFor="contact-email" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2 font-inter">Your Email *</label>
                         <input 
                           type="email" 
+                          id="contact-email"
                           name="email"
                           required 
                           placeholder="Email" 
+                          autoComplete="email"
                           className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-500/20"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2 font-inter">Service Required *</label>
-                      <select name="service" required className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-500/20">
+                      <label htmlFor="contact-service" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2 font-inter">Service Required *</label>
+                      <select id="contact-service" name="service" required className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-500/20">
                         <option value="">Select a Service</option>
                         <option value="digital-marketing">Digital Marketing</option>
                         <option value="video-editing">Editing & Post-Production</option>
@@ -373,8 +389,9 @@ export default function HomePage() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2 font-inter">Message *</label>
+                      <label htmlFor="contact-message" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2 font-inter">Message *</label>
                       <textarea 
+                        id="contact-message"
                         name="message"
                         rows={4} 
                         required 

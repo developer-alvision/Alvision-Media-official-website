@@ -79,7 +79,7 @@ export default function PartnerPage() {
           <div className="glass-panel rounded-3xl p-6 md:p-12 border border-sky-100 max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-center shadow-md bg-white">
             <div>
               <span className="text-gradient-blue text-xs font-bold uppercase tracking-wider block mb-2 font-inter">PARTNERSHIP QUERY</span>
-              <h2 className="font-manrope font-extrabold text-2xl md:text-3xl mb-4 text-studio-deep-dark">Let's Co-Create</h2>
+              <h2 className="font-manrope font-extrabold text-2xl md:text-3xl mb-4 text-studio-deep-dark">Let&apos;s Co-Create</h2>
               <p className="text-slate-550 text-xs md:text-sm leading-relaxed mb-6 font-inter">
                 Select your partnership model and submit your details. Our brand alignment managers will review your site and propose a customized integration matrix within 24 hours.
               </p>

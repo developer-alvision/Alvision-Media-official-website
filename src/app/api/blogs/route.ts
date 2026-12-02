@@ -6,7 +6,7 @@ export async function GET() {
   try {
     const blogs = db.getBlogs();
     return NextResponse.json(blogs);
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: 'Failed to fetch blogs' }, { status: 500 });
   }
 }
@@ -32,7 +32,7 @@ export async function POST(request: Request) {
     });
 
     return NextResponse.json(newBlog, { status: 201 });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: 'Failed to publish blog post' }, { status: 500 });
   }
 }

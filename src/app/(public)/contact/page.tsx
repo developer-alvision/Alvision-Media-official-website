@@ -77,7 +77,6 @@ export default function ContactPage() {
       const text = `Hello Alvision Media, I am ${formData.name.trim()}. Email: ${formData.email.trim()}. Subject: ${formData.subject.trim()}. Message: ${formData.message.trim()}`;
       const whatsappUrl = `https://wa.me/916262949423?text=${encodeURIComponent(text)}`;
       window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-
       setFormSubmitted(true);
       setFormData(initialForm);
       setCaptchaChecked(false);
@@ -121,7 +120,7 @@ export default function ContactPage() {
       <ScrollReveal variant="scale" delay={300} duration={800} className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 relative z-10" as="div">
         <div className="h-[220px] md:h-[300px] rounded-3xl overflow-hidden border border-slate-800 shadow-md p-2 bg-slate-900">
           <img 
-            src="/images/contact_office_banner.png" 
+            src="/images/contact_office_banner.webp" 
             alt="Alvision Creative Consulting Office Studio" 
             className="w-full h-full object-cover rounded-2xl pointer-events-none"
           />
@@ -213,8 +212,8 @@ export default function ContactPage() {
                     <div className="w-16 h-16 rounded-full bg-alvision-blue/10 flex items-center justify-center text-alvision-blue mb-6">
                       <CheckCircle size={32} />
                     </div>
-                    <h3 className="font-manrope font-bold text-2xl mb-2 text-studio-deep-dark">Message Delivered!</h3>
-                    <p className="text-slate-550 text-sm font-inter">Our marketing consultants will review your query and contact you within 24 hours.</p>
+                    <h3 className="font-manrope font-bold text-2xl mb-2 text-studio-deep-dark">Almost done!</h3>
+                    <p className="text-slate-550 text-sm font-inter">We have opened WhatsApp with your message pre-filled — just press send there and our consultants will reply shortly. If it did not open, message us directly at +91 62629 49423.</p>
                     <button 
                       onClick={() => setFormSubmitted(false)}
                       className="mt-6 text-xs text-alvision-blue underline hover:text-studio-deep-dark transition-colors font-semibold"

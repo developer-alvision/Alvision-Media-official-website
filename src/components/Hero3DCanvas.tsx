@@ -307,7 +307,7 @@ export default function Hero3DCanvas({ onLoaded, className = '' }: Hero3DCanvasP
       particleMaterial.dispose();
       renderer.dispose();
     };
-  }, [onLoaded]);
+  }, [onLoaded, webglSupported]);
 
   // Fallback rendering official Alvision Media SVG Logo Emblem
   if (!webglSupported) {

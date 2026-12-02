@@ -55,7 +55,7 @@ export default function TermsPage() {
                 <div>
                   <h2 className="font-manrope font-bold text-lg text-studio-deep-dark mb-2">1. Acceptance of Terms</h2>
                   <p className="text-xs md:text-sm leading-relaxed">
-                    By accessing or using the website of Alvision Media (operated by S Sanath as a sole proprietorship, GSTIN: 37GNDPS8576K1ZY; collectively, "we", "us", "our"), you represent that you have read, understood, and agreed to be bound by these Terms & Conditions. If you do not agree to these terms, you must immediately discontinue your use of our platform and services.
+                    By accessing or using the website of Alvision Media (operated by S Sanath as a sole proprietorship, GSTIN: 37GNDPS8576K1ZY; collectively, &ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;), you represent that you have read, understood, and agreed to be bound by these Terms & Conditions. If you do not agree to these terms, you must immediately discontinue your use of our platform and services.
                   </p>
                 </div>
               </div>
@@ -68,7 +68,7 @@ export default function TermsPage() {
                 <div>
                   <h2 className="font-manrope font-bold text-lg text-studio-deep-dark mb-2">2. Intellectual Property Rights</h2>
                   <p className="text-xs md:text-sm leading-relaxed">
-                    All contents displayed on this website, including but not limited to the brand logo (the stylized 'A' icon), interface designs, page layouts, text copy, graphic assets, database records, and software code, are the exclusive property of Alvision Media or its content providers. You may not reproduce, copy, distribute, modify, or license any part of this website without our explicit, written authorization.
+                    All contents displayed on this website, including but not limited to the brand logo (the stylized &apos;A&apos; icon), interface designs, page layouts, text copy, graphic assets, database records, and software code, are the exclusive property of Alvision Media or its content providers. You may not reproduce, copy, distribute, modify, or license any part of this website without our explicit, written authorization.
                   </p>
                 </div>
               </div>
@@ -100,7 +100,7 @@ export default function TermsPage() {
                 <div>
                   <h2 className="font-manrope font-bold text-lg text-studio-deep-dark mb-2">4. Disclaimer of Warranties</h2>
                   <p className="text-xs md:text-sm leading-relaxed">
-                    This website and all its resources, content, and tools are provided on an "as is" and "as available" basis. Alvision Media makes no warranties, express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, or non-infringement of intellectual property. We do not guarantee that our website will be secure, uninterrupted, or error-free at all times.
+                    This website and all its resources, content, and tools are provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis. Alvision Media makes no warranties, express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, or non-infringement of intellectual property. We do not guarantee that our website will be secure, uninterrupted, or error-free at all times.
                   </p>
                 </div>
               </div>

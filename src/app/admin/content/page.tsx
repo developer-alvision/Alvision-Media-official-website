@@ -2,8 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import { 
-  FileText, PlusCircle, CheckCircle, Trash2, Tag, 
-  User, Briefcase, Sparkles, Lock, AlertCircle, BookOpen 
+  PlusCircle, CheckCircle, Trash2, 
+  Briefcase, Lock, AlertCircle, BookOpen 
 } from 'lucide-react';
 
 interface Blog {
@@ -32,8 +32,16 @@ interface PortfolioProject {
 export default function AdminContentCMSPage() {
   const [blogs, setBlogs] = useState<Blog[]>([]);
   const [portfolios, setPortfolios] = useState<PortfolioProject[]>([]);
-  const [userRole, setUserRole] = useState<string>('');
-  const [activeSubTab, setActiveSubTab] = useState<'blogs' | 'portfolios'>('blogs');
+  const [userRole] = useState<string>(() => {
+    if (typeof window === 'undefined') return '';
+    const session = localStorage.getItem('alvision_user');
+    return session ? (JSON.parse(session).role as string) ?? '' : '';
+  });
+  const [activeSubTab, setActiveSubTab] = useState<'blogs' | 'portfolios'>(() => {
+    if (typeof window === 'undefined') return 'blogs';
+    const session = localStorage.getItem('alvision_user');
+    return session && JSON.parse(session).role === 'designer' ? 'portfolios' : 'blogs';
+  });
   const [loading, setLoading] = useState(true);
 
   // Forms state
@@ -52,21 +60,6 @@ export default function AdminContentCMSPage() {
   const [portStudy, setPortStudy] = useState('');
   const [portSubmitted, setPortSubmitted] = useState(false);
 
-  useEffect(() => {
-    // Check role
-    const session = localStorage.getItem('alvision_user');
-    if (session) {
-      const u = JSON.parse(session);
-      setUserRole(u.role);
-      // Designers should land directly on the Portfolios tab
-      if (u.role === 'designer') {
-        setActiveSubTab('portfolios');
-      }
-    }
-
-    fetchContent();
-  }, []);
-
   const fetchContent = async () => {
     try {
       const blogRes = await fetch('/api/blogs');
@@ -81,6 +74,27 @@ export default function AdminContentCMSPage() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    let cancelled = false;
+
+    (async () => {
+      try {
+        const blogRes = await fetch('/api/blogs');
+        const portRes = await fetch('/api/portfolio');
+        if (!cancelled && blogRes.ok && portRes.ok) {
+          setBlogs(await blogRes.json());
+          setPortfolios(await portRes.json());
+        }
+      } catch (e) {
+        console.error(e);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+
+    return () => { cancelled = true; };
+  }, []);
 
   const handleBlogSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -148,8 +162,6 @@ export default function AdminContentCMSPage() {
   };
 
   const isAuthorized = userRole === 'super_admin' || userRole === 'content_manager' || userRole === 'designer';
-  const canPublishBlogs = userRole === 'super_admin' || userRole === 'content_manager';
-  const canPublishPortfolios = userRole === 'super_admin' || userRole === 'content_manager' || userRole === 'designer';
 
   if (!isAuthorized && userRole !== '') {
     return (

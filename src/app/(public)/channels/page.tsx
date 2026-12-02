@@ -11,7 +11,7 @@ export default function ChannelsPage() {
       cat: 'Entertainment & Lifestyle',
       desc: 'Tamil Nadu\'s leading lifestyle, celebrity interview, and pop-culture digital network. Celebrated for its unique, personal, and conversational formatting.',
       url: 'https://youtube.com/c/slambooktamil',
-      image: '/images/Slam Book Tamil.png',
+      image: '/images/Slam Book Tamil.webp',
       color: 'from-pink-500/10 to-rose-600/10 border-pink-500/20',
       textAccent: 'text-pink-600',
       growthData: 'M 0 60 Q 30 50 60 30 T 120 10'
@@ -21,7 +21,7 @@ export default function ChannelsPage() {
       cat: 'Tech & Education',
       desc: 'Premium tech education, programming tutorials, software development guidelines, and career mentorship delivered in regional languages.',
       url: 'https://youtube.com/c/mrguru',
-      image: '/images/Mr.Guru.png',
+      image: '/images/Mr.Guru.webp',
       color: 'from-blue-500/10 to-indigo-600/10 border-blue-500/20',
       textAccent: 'text-blue-600',
       growthData: 'M 0 70 Q 30 50 60 40 T 120 15'
@@ -31,7 +31,7 @@ export default function ChannelsPage() {
       cat: 'Infotainment & Shorts',
       desc: 'Short-form informative content, business analysis, and digital tech trends packaged for the modern fast-paced consumer.',
       url: 'https://youtube.com/c/alvisionfusion',
-      image: '/images/Alvision Fusion.png',
+      image: '/images/Alvision Fusion.webp',
       color: 'from-purple-500/10 to-violet-600/10 border-purple-500/20',
       textAccent: 'text-purple-600',
       growthData: 'M 0 90 Q 30 60 60 50 T 120 25'
@@ -41,7 +41,7 @@ export default function ChannelsPage() {
       cat: 'Business & Finance',
       desc: 'Local business case studies, regional financial advice, entrepreneur interviews, and digital success stories in Tamil.',
       url: 'https://youtube.com/c/alvisiontamil',
-      image: '/images/Alvision Tamil.png',
+      image: '/images/Alvision Tamil.webp',
       color: 'from-emerald-500/10 to-teal-600/10 border-emerald-500/20',
       textAccent: 'text-emerald-600',
       growthData: 'M 0 75 Q 30 65 60 40 T 120 15'
@@ -51,7 +51,7 @@ export default function ChannelsPage() {
       cat: 'Pop Culture & Analysis',
       desc: 'Deep dives into pop-culture phenomena, movie essays, and digital community memes that connect with Gen-Z audiences.',
       url: 'https://youtube.com/c/wildcard',
-      image: '/images/Wild Card.jpeg',
+      image: '/images/Wild Card.webp',
       color: 'from-cyan-500/10 to-sky-600/10 border-cyan-500/20',
       textAccent: 'text-cyan-600',
       growthData: 'M 0 85 Q 30 75 60 60 T 120 30'

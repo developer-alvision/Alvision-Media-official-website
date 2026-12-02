@@ -2,8 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import { 
-  TrendingUp, Users, Eye, Target, Briefcase, 
-  IndianRupee, Lock, UserX, AlertCircle 
+  TrendingUp, Users, Eye, Target, 
+  IndianRupee, Lock, AlertCircle 
 } from 'lucide-react';
 
 interface Stats {
@@ -21,7 +21,7 @@ interface Stats {
 export default function AdminDashboardPage() {
   const [stats, setStats] = useState<Stats | null>(null);
   const [loading, setLoading] = useState(true);
-  const [userRole, setUserRole] = useState<string>(() => {
+  const [userRole] = useState<string>(() => {
     if (typeof window === 'undefined') return '';
     const session = localStorage.getItem('alvision_user');
     if (session) return JSON.parse(session).role;

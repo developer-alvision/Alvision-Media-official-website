@@ -6,7 +6,7 @@ export async function GET() {
   try {
     const portfolio = db.getPortfolio();
     return NextResponse.json(portfolio);
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: 'Failed to fetch portfolio' }, { status: 500 });
   }
 }
@@ -33,7 +33,7 @@ export async function POST(request: Request) {
     });
 
     return NextResponse.json(newProject, { status: 201 });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: 'Failed to add portfolio item' }, { status: 500 });
   }
 }

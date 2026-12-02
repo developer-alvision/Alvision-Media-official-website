@@ -2,10 +2,9 @@
 
 import React, { useState } from 'react';
 import { 
-  MessageSquare, Users, TrendingUp, Target, Briefcase, Film, 
-  Sparkles, Share2, Zap, CheckCircle, ChevronRight, ArrowRight, Building2, Stethoscope 
+  MessageSquare, Users, Target, Film, 
+  Sparkles, Share2, Zap, CheckCircle, ChevronRight, ArrowRight, Building2, Stethoscope, Briefcase 
 } from 'lucide-react';
-import Link from 'next/link';
 import ScrollReveal from '@/components/ScrollReveal';
 
 export default function ServicesPage() {
@@ -30,7 +29,7 @@ export default function ServicesPage() {
         'Conversion Rate Optimization (CRO)'
       ],
       deliverable: 'Multi-channel ad strategy, conversion tracking dashboards, weekly ROI reports, performance metrics.',
-      image: '/images/service_google_ads.png'
+      image: '/images/service_google_ads.webp'
     },
     {
       id: 'editing',
@@ -46,7 +45,7 @@ export default function ServicesPage() {
         'A/B Thumbnail & Hook Optimization'
       ],
       deliverable: 'Ready-to-publish video assets in multiple ratios (9:16, 16:9), master audio tracks, graphic overlay kits.',
-      image: '/images/service_social.png'
+      image: '/images/service_social.webp'
     },
     {
       id: 'content-creation',
@@ -62,7 +61,7 @@ export default function ServicesPage() {
         'Corporate Brochure & Digital Campaign Design'
       ],
       deliverable: 'High-resolution video footage, master graphics package, content production calendar, template kits.',
-      image: '/images/service_design.png'
+      image: '/images/service_design.webp'
     },
     {
       id: 'distribution',
@@ -78,7 +77,7 @@ export default function ServicesPage() {
         'Multi-Tier Distribution Workflows'
       ],
       deliverable: 'Syndicated content placement, campaign reach analytics, impression reports, brand lift metrics.',
-      image: '/images/service_influencer.png'
+      image: '/images/service_influencer.webp'
     },
     {
       id: 'acquisition',
@@ -94,7 +93,7 @@ export default function ServicesPage() {
         'Customer Lifetime Value (LTV) Optimization'
       ],
       deliverable: 'Fully integrated lead generation funnel, CRM connection setup, weekly lead acquisition reports, conversion rate logs.',
-      image: '/images/case_cart_recovery.png'
+      image: '/images/case_cart_recovery.webp'
     },
     {
       id: 'whatsapp',
@@ -110,7 +109,7 @@ export default function ServicesPage() {
         'Advanced Broadcasting Analytics'
       ],
       deliverable: 'Custom automated chatbot, opt-in popups, campaign dashboard access, weekly performance reports.',
-      image: '/images/service_whatsapp.png'
+      image: '/images/service_whatsapp.webp'
     },
     {
       id: 'influencer',
@@ -126,7 +125,7 @@ export default function ServicesPage() {
         'Engagement & Conversion Audits'
       ],
       deliverable: 'Curated influencer list, content assets, reach & impression reports, brand lift metrics.',
-      image: '/images/service_influencer.png'
+      image: '/images/service_influencer.webp'
     },
     {
       id: 'web-dev',
@@ -142,7 +141,7 @@ export default function ServicesPage() {
         'PageSpeed & SEO Core Performance Maxing'
       ],
       deliverable: 'Fully coded responsive website, Git repository, hosting deployment, CMS training manual, sitemaps.',
-      image: '/images/service_web.png'
+      image: '/images/service_web.webp'
     }
   ];
 

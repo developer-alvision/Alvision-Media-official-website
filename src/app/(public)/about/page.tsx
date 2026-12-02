@@ -2,7 +2,6 @@
 
 import React from 'react';
 import { Target, Eye, Sparkles, Award, Cpu, Heart, CheckCircle2 } from 'lucide-react';
-import Link from 'next/link';
 import ScrollReveal from '@/components/ScrollReveal';
 
 export default function AboutPage() {
@@ -40,7 +39,7 @@ export default function AboutPage() {
           </ScrollReveal>
           <ScrollReveal variant="fade-up" delay={200} duration={700}>
             <p className="max-w-3xl mx-auto text-slate-300 text-base md:text-lg leading-relaxed font-inter">
-              Alvision Media was founded on a simple premise: content and marketing shouldn't operate in silos. We built a complete digital growth ecosystem that unifies storytelling, audience engagement, performance marketing, and modern software development.
+              Alvision Media was founded on a simple premise: content and marketing shouldn&apos;t operate in silos. We built a complete digital growth ecosystem that unifies storytelling, audience engagement, performance marketing, and modern software development.
             </p>
           </ScrollReveal>
         </div>
@@ -50,7 +49,7 @@ export default function AboutPage() {
       <ScrollReveal variant="scale" delay={300} duration={800} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 relative z-10" as="div">
         <div className="h-[280px] md:h-[450px] rounded-3xl overflow-hidden border border-slate-800 shadow-md p-2.5 bg-slate-900">
           <img 
-            src="/images/about_story_banner.png" 
+            src="/images/about_story_banner.webp" 
             alt="Alvision Creative Brainstorming Meeting Studio" 
             className="w-full h-full object-cover rounded-2xl pointer-events-none"
           />
@@ -69,7 +68,7 @@ export default function AboutPage() {
                 Traditional agencies struggle with distribution; traditional creators struggle with commercialization. At Alvision Media, we solved this mismatch by creating our own channels, building an organic community, and using those distribution networks to fuel our client campaigns.
               </p>
               <p className="text-slate-650 text-sm md:text-base leading-relaxed font-inter">
-                When you partner with us, you aren't just buying ad impressions or hiring developers. You are tapping into an active, highly engaged ecosystem that knows exactly what audiences want to watch and what drives them to buy.
+                When you partner with us, you aren&apos;t just buying ad impressions or hiring developers. You are tapping into an active, highly engaged ecosystem that knows exactly what audiences want to watch and what drives them to buy.
               </p>
             </ScrollReveal>
 
@@ -97,7 +96,7 @@ export default function AboutPage() {
                   <div>
                     <h3 className="font-manrope font-bold text-lg mb-1 text-studio-deep-dark">Our Vision</h3>
                     <p className="text-slate-650 text-xs md:text-sm leading-relaxed font-inter">
-                      To be India's premium content-commerce ecosystem, setting the gold standard for regional digital marketing, creator incubation, and tech integration.
+                      To be India&apos;s premium content-commerce ecosystem, setting the gold standard for regional digital marketing, creator incubation, and tech integration.
                     </p>
                   </div>
                 </article>

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Briefcase, ArrowUpRight, TrendingUp, Sparkles, Filter, X, ChevronRight } from 'lucide-react';
+import { TrendingUp, Sparkles, Filter, X, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import FAQSection from '@/components/FAQSection';
 

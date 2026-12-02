@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Briefcase, ArrowRight, CheckCircle, Clock, MapPin, DollarSign, X } from 'lucide-react';
+import { ArrowRight, CheckCircle, Clock, MapPin, DollarSign, X } from 'lucide-react';
 
 export default function CareersPage() {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -77,7 +77,7 @@ export default function CareersPage() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 relative z-10" aria-hidden="true">
         <div className="h-[240px] md:h-[350px] rounded-3xl overflow-hidden border border-slate-800 shadow-md p-2 bg-slate-900">
           <img 
-            src="/images/career_team_culture.png" 
+            src="/images/career_team_culture.webp" 
             alt="Alvision Creative Collaborative Lab" 
             className="w-full h-full object-cover rounded-2xl pointer-events-none"
           />

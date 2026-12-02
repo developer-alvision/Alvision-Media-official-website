@@ -5,6 +5,14 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  {
+    rules: {
+      // next/image is disabled (images.unoptimized: true in next.config.ts):
+      // all assets are hand-optimised WebP/PNG served from /public, so plain
+      // <img> is deliberate and next/image would only add Vercel image costs.
+      "@next/next/no-img-element": "off",
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:
