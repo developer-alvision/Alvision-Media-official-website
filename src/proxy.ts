@@ -1,54 +1,47 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { verifySessionToken, SESSION_COOKIE_NAME } from '@/lib/session';
 
 // Simplistic in-memory rate limiter cache for edge proxy
 const ipCache = new Map<string, Array<number>>();
 const RATE_LIMIT_WINDOW = 60000; // 1 minute
 const MAX_REQUESTS_PER_WINDOW = 100; // Allow max 100 requests per minute per IP
 
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   const ip = request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip') || '127.0.0.1';
 
   // 1. Rate Limiting Check
   const now = Date.now();
   let timestamps = ipCache.get(ip) || [];
-  
+
   // Clean expired timestamps
   timestamps = timestamps.filter(t => now - t < RATE_LIMIT_WINDOW);
-  
+
   if (timestamps.length >= MAX_REQUESTS_PER_WINDOW) {
     return new NextResponse(
       JSON.stringify({ error: 'Too many requests. Rate limit exceeded.' }),
       { status: 429, headers: { 'Content-Type': 'application/json' } }
     );
   }
-  
+
   timestamps.push(now);
   ipCache.set(ip, timestamps);
 
   // 2. Authentication Check for Admin Dashboard Routes
+  // The session cookie is cryptographically signed (see src/lib/session.ts);
+  // an unauthenticated or forged cookie is redirected to the login page.
   if (
-    pathname.startsWith('/admin') && 
-    pathname !== '/admin/login' && 
+    pathname.startsWith('/admin') &&
+    pathname !== '/admin/login' &&
     !pathname.startsWith('/admin/_next')
   ) {
-    const sessionCookie = request.cookies.get('alvision_session');
+    const session = await verifySessionToken(request.cookies.get(SESSION_COOKIE_NAME)?.value);
 
-    if (!sessionCookie) {
-      const loginUrl = new URL('/admin/login', request.url);
-      return NextResponse.redirect(loginUrl);
-    }
-
-    try {
-      const session = JSON.parse(sessionCookie.value);
-      if (!session || !session.role) {
-        throw new Error('Invalid session');
-      }
-    } catch {
+    if (!session) {
       const loginUrl = new URL('/admin/login', request.url);
       const response = NextResponse.redirect(loginUrl);
-      response.cookies.delete('alvision_session');
+      response.cookies.delete(SESSION_COOKIE_NAME);
       return response;
     }
   }
@@ -58,7 +51,7 @@ export function proxy(request: NextRequest) {
   response.headers.set('X-Frame-Options', 'DENY');
   response.headers.set('X-Content-Type-Options', 'nosniff');
   response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
-  
+
   return response;
 }
 

@@ -4,8 +4,8 @@ import React, { useState, useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { 
-  ShieldAlert, LayoutDashboard, Database, FileText, LogOut, 
-  ArrowLeft, CheckCircle2, ChevronDown, UserCircle2 
+  LayoutDashboard, Database, FileText, LogOut, 
+  ArrowLeft, UserCircle2 
 } from 'lucide-react';
 import { LogoGlyph } from '@/components/Navbar';
 
@@ -29,12 +29,6 @@ export default function AdminLayout({
     const sessionData = localStorage.getItem('alvision_user');
     return sessionData ? JSON.parse(sessionData) : null;
   });
-  const [roleSelectOpen, setRoleSelectOpen] = useState(false);
-  const [authorized, setAuthorized] = useState(() => {
-    if (pathname === '/admin/login') return true;
-    if (typeof window === 'undefined') return false;
-    return !!localStorage.getItem('alvision_user');
-  });
 
   // Redirect to login if no valid session
   useEffect(() => {
@@ -49,7 +43,7 @@ export default function AdminLayout({
     return <>{children}</>;
   }
 
-  if (!authorized || !currentUser) {
+  if (!currentUser) {
     return (
       <div className="min-h-screen bg-deep-black text-premium-white flex flex-col items-center justify-center p-8">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-alvision-blue mb-4" />
@@ -64,19 +58,6 @@ export default function AdminLayout({
     } catch {}
     localStorage.removeItem('alvision_user');
     router.push('/admin/login');
-  };
-
-  const handleSimulateRoleChange = (role: SimulatedUser['role']) => {
-    const updated = {
-      ...currentUser,
-      role,
-      name: `Simulated ${role.replace('_', ' ').replace(/\b\w/g, c => c.toUpperCase())}`
-    };
-    setCurrentUser(updated);
-    localStorage.setItem('alvision_user', JSON.stringify(updated));
-    setRoleSelectOpen(false);
-    // Force a reload of the component page state by invoking router refresh
-    router.refresh();
   };
 
   const roleLabels: Record<SimulatedUser['role'], string> = {
@@ -114,37 +95,15 @@ export default function AdminLayout({
             </div>
           </Link>
 
-          {/* Current User Simulator dropdown */}
+          {/* Current User display (role comes from the signed server session) */}
           <div className="relative">
-            <span className="text-[9px] uppercase tracking-wider text-slate-500 font-inter block mb-2">Simulate Console Role</span>
-            <button
-              onClick={() => setRoleSelectOpen(!roleSelectOpen)}
-              className="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-gray/15 text-left text-xs font-semibold flex items-center justify-between hover:border-slate-gray/25 transition-all shadow-sm"
-            >
+            <span className="text-[9px] uppercase tracking-wider text-slate-500 font-inter block mb-2">Signed In As</span>
+            <div className="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-gray/15 text-left text-xs font-semibold flex items-center justify-between shadow-sm">
               <span className="flex items-center gap-2 truncate text-slate-700">
                 <UserCircle2 size={16} className="text-alvision-blue shrink-0" />
                 {roleLabels[currentUser.role]}
               </span>
-              <ChevronDown size={14} className="text-slate-500 transition-transform duration-300" style={{ transform: roleSelectOpen ? 'rotate(180deg)' : 'none' }} />
-            </button>
-
-            {roleSelectOpen && (
-              <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-slate-gray/15 rounded-xl shadow-lg p-1.5 space-y-1 z-35 animate-in fade-in slide-in-from-top-2 duration-200">
-                {(Object.keys(roleLabels) as Array<SimulatedUser['role']>).map((role) => (
-                  <button
-                    key={role}
-                    onClick={() => handleSimulateRoleChange(role)}
-                    className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium font-poppins transition-colors ${
-                      currentUser.role === role 
-                        ? 'bg-alvision-blue text-deep-black font-semibold' 
-                        : 'hover:bg-slate-50 text-slate-500 hover:text-dark-navy'
-                    }`}
-                  >
-                    {roleLabels[role]}
-                  </button>
-                ))}
-              </div>
-            )}
+            </div>
           </div>
 
           {/* Navigation Links */}

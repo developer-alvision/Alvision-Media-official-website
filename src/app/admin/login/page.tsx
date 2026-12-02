@@ -40,40 +40,6 @@ export default function AdminLoginPage() {
     }
   };
 
-  const quickRoles = [
-    { name: 'Super Admin', email: 'admin@alvisionmedia.com', pass: 'admin123', desc: 'Full ecosystem access' },
-    { name: 'Content Manager', email: 'content@alvisionmedia.com', pass: 'content123', desc: 'Write blogs & projects' },
-    { name: 'Marketing Manager', email: 'marketing@alvisionmedia.com', pass: 'marketing123', desc: 'Manage leads & CRM' },
-    { name: 'Designer', email: 'designer@alvisionmedia.com', pass: 'design123', desc: 'Creative asset uploads' }
-  ];
-
-  const triggerQuickLogin = async (e: string, p: string) => {
-    setEmail(e);
-    setPassword(p);
-    setError('');
-    setLoading(true);
-
-    try {
-      const res = await fetch('/api/auth', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: e, password: p })
-      });
-
-      const data = await res.json();
-      if (res.ok) {
-        localStorage.setItem('alvision_user', JSON.stringify(data.user));
-        router.push('/admin/dashboard');
-      } else {
-        setError(data.error);
-      }
-    } catch {
-      setError('Auth endpoint failed.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
   return (
     <div className="min-h-screen bg-deep-black text-premium-white flex flex-col justify-between py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
       
@@ -164,33 +130,12 @@ export default function AdminLoginPage() {
             </button>
           </form>
 
-          {/* Quick login simulation simulator widget */}
-          <div className="border-t border-slate-gray/10 pt-6 mt-6">
-            <span className="block text-[9px] font-bold text-slate-gray uppercase tracking-widest mb-3.5 text-center font-inter">
-              Reviewer Quick Login Simulator
-            </span>
-            <div className="grid grid-cols-2 gap-2.5">
-              {quickRoles.map((role, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => triggerQuickLogin(role.email, role.pass)}
-                  className="bg-dark-navy/60 hover:bg-dark-navy border border-slate-gray/5 hover:border-alvision-blue/30 rounded-xl p-2.5 text-left transition-all duration-300 group"
-                >
-                  <span className="block font-manrope font-bold text-[10px] text-premium-white group-hover:text-alvision-blue transition-colors">
-                    {role.name}
-                  </span>
-                  <span className="block text-[9px] text-slate-gray leading-none font-poppins">{role.desc}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
         </div>
       </div>
 
       {/* Footer */}
       <div className="text-[10px] text-slate-gray text-center font-inter relative z-10 pt-8">
-        &copy; {new Date().getFullYear()} Alvision Media. Security Simulator Mode Active.
+        &copy; {new Date().getFullYear()} Alvision Media. Admin Console.
       </div>
 
     </div>

@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
+import bcrypt from 'bcryptjs';
 import { db } from '@/lib/db';
+import { createSessionToken, SESSION_COOKIE_NAME } from '@/lib/session';
 
 export async function POST(request: Request) {
   try {
@@ -11,42 +13,50 @@ export async function POST(request: Request) {
     }
 
     const users = db.getUsers();
-    const user = users.find(u => u.email.toLowerCase() === email.toLowerCase() && u.passwordHash === password);
+    const user = users.find(u => u.email.toLowerCase() === email.toLowerCase());
 
-    if (!user) {
+    // Constant-time-ish rejection: compare against a hash even when user is
+    // missing so response timing does not reveal which emails exist.
+    const passwordMatches = user
+      ? await bcrypt.compare(password, user.passwordHash)
+      : await bcrypt.compare(password, '$2b$10$CwTycUXWue0Thq9StjUM0uJ8DoQz0Q.1XkQnV0T8bZq5d8cIuM9hW');
+
+    if (!user || !passwordMatches) {
       return NextResponse.json({ error: 'Invalid email or password' }, { status: 401 });
     }
 
-    // Set cookie session (simulated)
-    const response = NextResponse.json({ 
+    const response = NextResponse.json({
       user: {
         id: user.id,
         name: user.name,
         email: user.email,
         role: user.role
-      } 
+      }
     });
 
-    // Set the cookie for simulated middleware protection
-    response.cookies.set('alvision_session', JSON.stringify({
+    const { token, maxAge } = await createSessionToken({
       id: user.id,
-      role: user.role,
-      name: user.name
-    }), {
+      name: user.name,
+      email: user.email,
+      role: user.role
+    });
+
+    response.cookies.set(SESSION_COOKIE_NAME, token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
       path: '/',
-      maxAge: 60 * 60 * 24 // 1 day
+      maxAge
     });
 
     return response;
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: 'Auth failed' }, { status: 500 });
   }
 }
 
 export async function DELETE() {
   const response = NextResponse.json({ message: 'Logged out successfully' });
-  response.cookies.set('alvision_session', '', { path: '/', maxAge: 0 });
+  response.cookies.set(SESSION_COOKIE_NAME, '', { httpOnly: true, path: '/', maxAge: 0 });
   return response;
 }

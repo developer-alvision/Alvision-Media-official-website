@@ -1,16 +1,24 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/lib/db';
+import { verifySessionToken, SESSION_COOKIE_NAME, jsonUnauthorized } from '@/lib/session';
 
-export async function GET() {
+async function requireSession(request: Request): Promise<boolean> {
+  const session = await verifySessionToken(request.headers.get('cookie')?.match(new RegExp(`${SESSION_COOKIE_NAME}=([^;]+)`))?.[1]);
+  return session !== null;
+}
+
+export async function GET(request: Request) {
+  if (!(await requireSession(request))) return jsonUnauthorized();
   try {
     const leads = db.getLeads();
     return NextResponse.json(leads);
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: 'Failed to fetch leads' }, { status: 500 });
   }
 }
 
 export async function POST(request: Request) {
+  if (!(await requireSession(request))) return jsonUnauthorized();
   try {
     const body = await request.json();
     const { name, email, phone, company, message, service } = body;
@@ -29,12 +37,13 @@ export async function POST(request: Request) {
     });
 
     return NextResponse.json(newLead, { status: 201 });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: 'Failed to submit lead' }, { status: 500 });
   }
 }
 
 export async function PUT(request: Request) {
+  if (!(await requireSession(request))) return jsonUnauthorized();
   try {
     const body = await request.json();
     const { id, status } = body;
@@ -49,7 +58,7 @@ export async function PUT(request: Request) {
     } else {
       return NextResponse.json({ error: 'Lead not found' }, { status: 404 });
     }
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: 'Failed to update lead status' }, { status: 500 });
   }
 }

@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import bcrypt from 'bcryptjs';
 
 // Interfaces for our database entities
 export interface User {
@@ -92,12 +93,14 @@ interface DatabaseSchema {
 const DB_FILE_PATH = path.join(process.cwd(), 'database.json');
 
 // Initial Seed Data
+// NOTE: passwordHash fields store bcrypt hashes (cost 10), never plain text.
+// Set AUTH_SECRET in the environment for session signing.
 const defaultData: DatabaseSchema = {
   users: [
-    { id: '1', name: 'Super Admin', email: 'admin@alvisionmedia.com', passwordHash: 'admin123', role: 'super_admin' },
-    { id: '2', name: 'Sarah Content', email: 'content@alvisionmedia.com', passwordHash: 'content123', role: 'content_manager' },
-    { id: '3', name: 'Michael Marketer', email: 'marketing@alvisionmedia.com', passwordHash: 'marketing123', role: 'marketing_manager' },
-    { id: '4', name: 'David Designer', email: 'designer@alvisionmedia.com', passwordHash: 'design123', role: 'designer' }
+    { id: '1', name: 'Super Admin', email: 'admin@alvisionmedia.com', passwordHash: '$2b$10$PFGbFn60tj3E62QUuLhZpuY3xd33hJoQCshPKXj1Dn9reMr4cEWa2', role: 'super_admin' },
+    { id: '2', name: 'Sarah Content', email: 'content@alvisionmedia.com', passwordHash: '$2b$10$dqu4rtk96t1EtweH19qDAu0AhkVgmzJF76GrWH0NYXEgt9woboxtK', role: 'content_manager' },
+    { id: '3', name: 'Michael Marketer', email: 'marketing@alvisionmedia.com', passwordHash: '$2b$10$2cVlCQNQQXWhh5RMO3CVmuB21eVHuTMWbay.ZQjhAeXP0GH9iu5Ji', role: 'marketing_manager' },
+    { id: '4', name: 'David Designer', email: 'designer@alvisionmedia.com', passwordHash: '$2b$10$FJqI8/qVqLZ16H2MxYDlKOGGbfHgoiSfQ2BX3htPicVp.mTdigslG', role: 'designer' }
   ],
   leads: [
     {
@@ -375,6 +378,15 @@ class JSONDb {
             updated = true;
           }
         }
+
+        // Security migration: hash any legacy plain-text passwords (cost 10)
+        for (const user of this.data!.users) {
+          if (user.passwordHash && !user.passwordHash.startsWith('$2')) {
+            user.passwordHash = bcrypt.hashSync(user.passwordHash, 10);
+            updated = true;
+          }
+        }
+
         if (updated) this.save();
       }
     } catch (e) {
