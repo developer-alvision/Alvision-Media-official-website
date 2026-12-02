@@ -15,6 +15,7 @@ import Magnetic from '@/components/Magnetic';
 import ScrollTextReveal from '@/components/ScrollTextReveal';
 import ClientGoals from '@/components/ClientGoals';
 import CoveringPanels from '@/components/CoveringPanels';
+import HorizontalGallery from '@/components/HorizontalGallery';
 
 export default function HomePage() {
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -195,6 +196,13 @@ export default function HomePage() {
       </section>
 
       <CoveringPanels />
+
+      {/* ===================================================
+          03B. OUR WORK — HORIZONTAL SCROLL GALLERY
+         =================================================== */}
+      <section id="our-work">
+        <HorizontalGallery />
+      </section>
 
       {/* ===================================================
           04. CLIENT GOALS

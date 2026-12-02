@@ -36,6 +36,10 @@ Pre-change backup: `C:\Users\admin\Downloads\Alvision-Media-backup-2026-12-02`
 - **Contact form**: cleaner inputs (1px slate borders, 8px radius, white bg, soft focus ring) replacing bulky light-blue `border-2` style.
 - **Footer**: removed "S Sanath is a sole proprietorship" / "Entity: S Sanath (Sole Proprietorship)" from the footer; GSTIN kept once. Legal entity definition remains in Terms/Privacy where it belongs.
 
+## Post-deploy addition
+
+- **Horizontal Gallery restored** (user request): the pinned horizontal-scroll project showcase ("VIEW, before you read.") had been replaced by the ClientGoals section in commit `bf5eebc`. Restored on the home page between CoveringPanels and ClientGoals — both now render. Images updated to optimized WebP. Verified: GSAP pin engages, track scrubs 0 → −1959px, all 6 cards load.
+
 ## Lighthouse after-scores (local production build)
 
 | Page | Accessibility | Best Practices | SEO |
