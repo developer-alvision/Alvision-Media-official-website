@@ -101,3 +101,9 @@ Goal: appear in Google searches like "digital marketing agency in Madanapalle", 
 - **Services page** title/description localized ("Digital Marketing Services in Madanapalle — Video Editing, Events & Ads").
 - **Schema upgraded**: `Organization` → `ProfessionalService` (LocalBusiness subtype) with GeoCoordinates, areaServed (Madanapalle / Andhra Pradesh / India), and `knowsAbout` (video editing, event promotion, influencer marketing, etc.).
 - Off-page to-dos for the owner: Google Business Profile (critical for the local map pack), JustDial/Sulekha listings, client backlinks.
+
+### `66b958c` — Local SEO deepened: Madanapalle-only focus
+- **Precise geo-coordinates** (13.555824, 78.501494 — Madanapalle town center, geocoded via OpenStreetMap) in the ProfessionalService schema.
+- **Contact page title** → "Contact — Digital Marketing Agency in Madanapalle".
+- **About page title** → "About — Digital Marketing Agency in Madanapalle".
+- **Homepage About section** gained a visible local paragraph: "Based in Madanapalle, Andhra Pradesh…" (video editing, camera coverage, event promotion, marketing, web development).
