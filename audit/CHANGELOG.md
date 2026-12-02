@@ -68,3 +68,6 @@ Pre-change backup: `C:\Users\admin\Downloads\Alvision-Media-backup-2026-12-02`
 ### `cfc61eb` — Home page content tweaks (owner request)
 - HQ Address card image replaced: generic studio banner (`about_story_banner.webp`) → behind-the-scenes production shoot photo (`hq_studio_banner.webp`, Pexels, WebP 45 KB).
 - Removed the "OUR CLIENTS / Clients & Partners" badge section entirely (no `#clients` links existed).
+
+### `4625436` — Text brand lockup
+- Replaced the image-based navbar/footer logo with a pure text lockup: "ALVISION MEDIA" (white + sky-400) and the tagline **"Digital Brilliance Delivered"** in white underneath — the tagline was missing from the rendered logo. The old inverted-PNG approach turned the logo's text into a white blob; no raster logo image is used in the chrome anymore (404 page updated too).
