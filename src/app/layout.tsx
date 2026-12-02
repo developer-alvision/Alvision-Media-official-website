@@ -80,7 +80,17 @@ const organizationJsonLd = {
     postalCode: "517325",
     addressCountry: "IN",
   },
-  sameAs: [],
+  sameAs: [
+    "https://www.instagram.com/alvisionmedia/",
+    "https://www.facebook.com/profile.php?id=61555940187223",
+  ],
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: "+91-62629-49423",
+    email: "hello@alvisionmedia.com",
+    contactType: "sales",
+    areaServed: "IN",
+  },
 };
 
 const websiteJsonLd = {

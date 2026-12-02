@@ -2,8 +2,7 @@
 User-agent: *
 Allow: /
 
-# Exclude admin and internal API endpoints
-Disallow: /admin/
+# Exclude internal API endpoints
 Disallow: /api/
 
 Sitemap: https://www.alvisionmedia.com/sitemap.xml
