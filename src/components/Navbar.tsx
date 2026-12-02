@@ -46,8 +46,8 @@ const socialLinks = [
 ];
 
 
-import { BrandLockup, LogoGlyph, LogoImage } from './Logo';
-export { LogoGlyph, LogoImage };
+import { BrandLockup } from './Logo';
+export { BrandLockup };
 
 export default function Navbar() {
   const pathname = usePathname();

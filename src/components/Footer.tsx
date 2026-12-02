@@ -4,7 +4,6 @@ import React from 'react';
 import Link from 'next/link';
 import { Phone, Mail, MapPin } from 'lucide-react';
 import { BrandLockup } from './Logo';
-
 const socialLinks = [
   {
     label: 'Instagram',

@@ -1,14 +1,11 @@
 import Link from 'next/link';
-import { LogoGlyph } from '@/components/Navbar';
+import { BrandLockup } from '@/components/Logo';
 
 export default function NotFound() {
   return (
     <main className="min-h-screen bg-[#0B0F17] text-white flex flex-col items-center justify-center px-6 text-center">
-      <div className="flex items-center gap-3 mb-8">
-        <LogoGlyph className="h-10 w-10" />
-        <span className="font-manrope font-extrabold text-sm tracking-widest uppercase">
-          ALVISION<span className="text-sky-400">MEDIA</span>
-        </span>
+      <div className="mb-8">
+        <BrandLockup size="lg" />
       </div>
       <p className="text-sky-400 font-manrope font-extrabold text-7xl sm:text-8xl mb-4">404</p>
       <h1 className="font-manrope font-bold text-2xl sm:text-3xl mb-3">This page could not be found.</h1>
