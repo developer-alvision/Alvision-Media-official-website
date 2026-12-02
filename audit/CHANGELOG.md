@@ -72,3 +72,16 @@ Pre-change backup: `C:\Users\admin\Downloads\Alvision-Media-backup-2026-12-02`
 ### `4625436` — Text brand lockup
 - Replaced the image-based navbar/footer logo with a pure text lockup: "ALVISION MEDIA" (white + sky-400) and the tagline **"Digital Brilliance Delivered"** in white underneath — the tagline was missing from the rendered logo. The old inverted-PNG approach turned the logo's text into a white blob; no raster logo image is used in the chrome anymore (404 page updated too).
 - Follow-up (`a5ef431`): added the blue "A" emblem back beside the text — cropped from the master logo into a standalone transparent `alvision-mark.png` (14 KB), so the icon, wordmark, and tagline all render cleanly on dark backgrounds.
+
+### `38bfda8` — Content-mismatched images fixed
+Full visual audit of every image on the site against its content. Replaced:
+- **About banner** (was an architecture "Museum Concept" chalkboard) → creative team brainstorming photo (Pexels, `about_story_banner_v2.webp`, 71 KB).
+- **Contact banner** (was an architecture desk with blueprints) → marketing agency office with SEO/SWOT strategy boards (`contact_office_banner_v2.webp`, 62 KB).
+- **WhatsApp Marketing service** (phone said "Shopify Chat") → hand holding phone with a chat conversation (`service_whatsapp_v2.webp`, 26 KB).
+- **Home gallery "Preetham Infra Campaign"** (was a cinema camera rig) → steel construction/infrastructure photo (`case_infra.webp`, 155 KB).
+- **Home gallery "Slam Book Tamil"** (was a snack flat-lay) → podcast/interview studio setup (`case_interview_studio.webp`, 17 KB).
+- **Home gallery "D2C Skincare Launch"** (was a Porsche car-magazine website) → actual skincare e-commerce site image (`case_skincare_web.webp`).
+- **DB portfolio**: Preetham Infra (construction client) had a *skincare* image → construction photo; Jyothi Dental had a luxury-watch checkout phone → dental clinic photo (X-ray review) (`case_dental.webp`).
+- Replaced files were **renamed with a `_v2` suffix** so the 7-day browser/CDN image cache can't serve the old pictures to returning visitors.
+- Verified good and left as-is: careers, design, influencer, web-dev, Google Ads dashboard, all 6 goal cards, channel logos.
+- **Incident note**: during this commit `database.json` was accidentally re-added to the repo (its `.gitignore` entry had been lost in the earlier history rebuild). Caught immediately; file removed from tracking, re-ignored, and the commit amended + force-pushed (`f262ecc` → `38bfda8`), so the file is not in the current repo history tip. The briefly-visible commit contained local test/sample data (users with bcrypt hashes, sample leads). If any of that data was real, rotate credentials as a precaution.
