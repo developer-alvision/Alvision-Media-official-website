@@ -6,4 +6,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 
-Sitemap: https://alvisionmedia.com/sitemap.xml
+Sitemap: https://www.alvisionmedia.com/sitemap.xml

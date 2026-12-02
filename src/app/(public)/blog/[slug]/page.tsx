@@ -1,11 +1,39 @@
 import React from 'react';
 import Link from 'next/link';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Calendar, User, ArrowLeft, BookOpen, Clock, Tag } from 'lucide-react';
 import { db } from '@/lib/db';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const blog = db.getBlogs().find((b) => b.slug === slug);
+  if (!blog) return { title: 'Article Not Found' };
+
+  const description = blog.content.replace(/\s+/g, ' ').trim().slice(0, 155);
+  return {
+    title: blog.title,
+    description,
+    alternates: { canonical: `/blog/${blog.slug}` },
+    openGraph: {
+      type: 'article',
+      title: blog.title,
+      description,
+      publishedTime: blog.published_at,
+      authors: [blog.author],
+      images: [{ url: blog.image_url, alt: blog.title }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: blog.title,
+      description,
+      images: [blog.image_url],
+    },
+  };
 }
 
 export default async function BlogPostPage({ params }: PageProps) {
@@ -55,10 +83,10 @@ export default async function BlogPostPage({ params }: PageProps) {
         </div>
 
         {/* Featured Image - Render actual visual */}
-        <div className="w-full h-[300px] md:h-[450px] rounded-3xl border border-sky-100 mb-12 relative overflow-hidden shadow-sm" aria-hidden="true">
+        <div className="w-full h-[300px] md:h-[450px] rounded-3xl border border-sky-100 mb-12 relative overflow-hidden shadow-sm">
           <img 
             src={blog.image_url} 
-            alt="" 
+            alt={`${blog.title} — featured image`} 
             className="w-full h-full object-cover pointer-events-none"
           />
         </div>
