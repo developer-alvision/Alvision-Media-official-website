@@ -20,14 +20,6 @@ import HorizontalGallery from '@/components/HorizontalGallery';
 export default function HomePage() {
   const [formSubmitted, setFormSubmitted] = useState(false);
 
-  // Authenticated clients
-  const trustedClients = [
-    'Preetham Infra Constructions',
-    'Jyosthna Maternity Hospital',
-    'MLL Multi Speciality Hospital',
-    'Jyothi Dental Hospital'
-  ];
-
   // Authentic Client Work
   // (used for future portfolio section if needed)
   const handleContactSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -178,9 +170,9 @@ export default function HomePage() {
             {/* Visual Studio Image Banner */}
             <ScrollReveal variant="fade-left" delay={200} className="lg:col-span-6">
               <div className="relative rounded-3xl overflow-hidden border border-slate-800 shadow-lg p-2 bg-slate-900">
-                <img 
-                  src="/images/about_story_banner.webp" 
-                  alt="Alvision Media Production Studio" 
+                <img
+                  src="/images/hq_studio_banner.webp"
+                  alt="Behind the scenes at an Alvision Media video production shoot"
                   className="w-full h-[400px] md:h-[500px] object-cover rounded-2xl"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent rounded-2xl" />
@@ -210,43 +202,9 @@ export default function HomePage() {
       <ClientGoals />
 
       {/* ===================================================
-          05. CLIENTS / TRUSTED BY SECTION
+          05. CONTACT & FINAL CTA SECTION
          =================================================== */}
-      <section 
-        id="clients"
-        aria-label="Our Clients and Partners"
-        className="py-20 md:py-28 relative bg-[#0F172A] border-t border-slate-800"
-      >
-        <div className="max-w-7xl mx-auto px-6 sm:px-8">
-          <ScrollReveal variant="fade-up" className="text-center mb-12">
-            <span className="text-[10px] font-bold tracking-[0.3em] uppercase text-sky-400 block mb-3 font-inter">
-              Clients & Partners
-            </span>
-            <h2 className="font-manrope font-extrabold text-3xl sm:text-5xl text-white">
-              OUR CLIENTS
-            </h2>
-          </ScrollReveal>
-
-          {/* Client Badges Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
-            {trustedClients.map((clientName, idx) => (
-              <ScrollReveal key={idx} variant="fade-up" delay={idx * 60}>
-                <div className="p-6 rounded-2xl bg-[#131C2E] border border-slate-800 hover:border-sky-500/50 hover:shadow-md transition-all text-center group flex items-center justify-center min-h-[100px]">
-                  <span className="font-manrope font-extrabold text-sm md:text-base text-white group-hover:text-sky-400 transition-colors block">
-                    {clientName}
-                  </span>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-
-        </div>
-      </section>
-
-      {/* ===================================================
-          07. CONTACT & FINAL CTA SECTION
-         =================================================== */}
-      <section 
+      <section
         id="contact"
         aria-label="Contact Details"
         className="py-24 md:py-32 relative bg-[#0B0F17] border-t border-slate-800"
