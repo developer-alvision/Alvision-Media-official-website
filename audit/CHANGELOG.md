@@ -85,3 +85,9 @@ Full visual audit of every image on the site against its content. Replaced:
 - Replaced files were **renamed with a `_v2` suffix** so the 7-day browser/CDN image cache can't serve the old pictures to returning visitors.
 - Verified good and left as-is: careers, design, influencer, web-dev, Google Ads dashboard, all 6 goal cards, channel logos.
 - **Incident note**: during this commit `database.json` was accidentally re-added to the repo (its `.gitignore` entry had been lost in the earlier history rebuild). Caught immediately; file removed from tracking, re-ignored, and the commit amended + force-pushed (`f262ecc` → `38bfda8`), so the file is not in the current repo history tip. The briefly-visible commit contained local test/sample data (users with bcrypt hashes, sample leads). If any of that data was real, rotate credentials as a precaution.
+
+### `0322f36` — SEO backlink foundations
+- **Organization schema `sameAs` filled** (was empty): Instagram (`@alvisionmedia`) and Facebook profile URLs now link the brand entity to its profiles in Google's knowledge graph — the on-site half of backlink equity.
+- **Added `ContactPoint`** schema (phone, email, sales, areaServed IN).
+- **robots.txt cleaned**: removed stale `Disallow: /admin/` (admin panel was removed in `07db667`).
+- Remaining backlink work is **off-page** (directories, profiles, client links, outreach) — see the action plan delivered with this change.
